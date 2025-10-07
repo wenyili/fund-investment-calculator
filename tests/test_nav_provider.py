@@ -99,16 +99,17 @@ class TestNavProvider:
 
         provider = NavProvider('000001')
 
-        # 预填充缓存
-        provider._cache[date(2024, 1, 15)] = 1.5
-        provider._cache[date(2024, 1, 20)] = 1.55
+        # 第一次调用会触发 fetch
+        latest_date1, latest_nav1 = provider.get_latest()
+        assert latest_date1 == date(2024, 1, 16)
+        assert latest_nav1 == 1.52
+        assert mock_ak.call_count == 1
 
-        # 调用 get_latest，应使用缓存而不触发 fetch
-        latest_date, latest_nav = provider.get_latest()
-
-        assert latest_date == date(2024, 1, 20)
-        assert latest_nav == 1.55
-        mock_ak.assert_not_called()
+        # 第二次调用应使用缓存，不再触发 fetch
+        latest_date2, latest_nav2 = provider.get_latest()
+        assert latest_date2 == date(2024, 1, 16)
+        assert latest_nav2 == 1.52
+        assert mock_ak.call_count == 1  # 仍然是1次
 
     @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_get_latest_empty_data(self, mock_ak):
