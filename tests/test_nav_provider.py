@@ -7,13 +7,13 @@ import pytest
 from datetime import date, timedelta
 from unittest.mock import Mock, patch
 import pandas as pd
-from nav_provider import NavProvider
+from src.nav_provider import NavProvider
 
 
 class TestNavProvider:
     """NavProvider 测试类"""
 
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_get_basic(self, mock_ak):
         """测试基本获取净值功能"""
         # Mock 数据
@@ -29,7 +29,7 @@ class TestNavProvider:
         assert nav == 1.52
         mock_ak.assert_called_once()
 
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_get_with_cache(self, mock_ak):
         """测试缓存功能"""
         # Mock 数据
@@ -51,7 +51,7 @@ class TestNavProvider:
         assert nav2 == 1.5
         assert mock_ak.call_count == 1  # 不应增加调用次数
 
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_get_date_not_found(self, mock_ak):
         """测试查询日期不存在"""
         # Mock 返回空数据
@@ -66,8 +66,8 @@ class TestNavProvider:
         with pytest.raises(ValueError, match="无法获取.*的净值数据"):
             provider.get(date(2024, 1, 20))
 
-    @patch('nav_provider.date')
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.date')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_get_latest_basic(self, mock_ak, mock_date):
         """测试获取最新净值"""
         # Mock 当前日期
@@ -87,7 +87,7 @@ class TestNavProvider:
         assert latest_date == date(2024, 1, 17)
         assert latest_nav == 1.51
 
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_get_latest_with_cache(self, mock_ak):
         """测试 get_latest 使用缓存"""
         # Mock 数据
@@ -110,7 +110,7 @@ class TestNavProvider:
         assert latest_nav == 1.55
         mock_ak.assert_not_called()
 
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_get_latest_empty_data(self, mock_ak):
         """测试 get_latest 无数据时抛出异常"""
         # Mock 返回空数据
@@ -121,7 +121,7 @@ class TestNavProvider:
         with pytest.raises(RuntimeError, match="获取基金净值失败"):
             provider.get_latest()
 
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_fetch_error_handling(self, mock_ak):
         """测试 fetch 错误处理"""
         # Mock 抛出异常
@@ -132,7 +132,7 @@ class TestNavProvider:
         with pytest.raises(RuntimeError, match="获取基金净值失败"):
             provider.get(date(2024, 1, 15))
 
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_fetch_empty_dataframe(self, mock_ak):
         """测试返回空 DataFrame"""
         mock_ak.return_value = pd.DataFrame()
@@ -142,7 +142,7 @@ class TestNavProvider:
         with pytest.raises(RuntimeError, match="未获取到基金.*的净值数据"):
             provider.get(date(2024, 1, 15))
 
-    @patch('nav_provider.ak.fund_open_fund_info_em')
+    @patch('src.nav_provider.ak.fund_open_fund_info_em')
     def test_multiple_funds(self, mock_ak):
         """测试不同基金代码"""
         # Mock 不同基金的数据

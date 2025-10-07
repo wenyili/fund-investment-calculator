@@ -5,7 +5,7 @@ TradingCalendar 测试
 
 import pytest
 from datetime import date
-from trading_calendar import TradingCalendar
+from src.trading_calendar import TradingCalendar
 
 
 class TestTradingCalendar:

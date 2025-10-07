@@ -3,7 +3,7 @@
 """
 
 from datetime import date
-from fund import Fund
+from src.fund import Fund
 
 
 def example_monthly_investment():

@@ -5,7 +5,7 @@ RegularInvestmentScheduler 测试
 
 import pytest
 from datetime import date, timedelta
-from scheduler import RegularInvestmentScheduler
+from src.scheduler import RegularInvestmentScheduler
 
 
 class TestRegularInvestmentScheduler:

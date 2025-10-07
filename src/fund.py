@@ -8,9 +8,9 @@ from datetime import date
 from typing import Optional, List, Dict
 import akshare as ak
 from scipy.optimize import newton
-from scheduler import RegularInvestmentScheduler
-from trading_calendar import TradingCalendar
-from nav_provider import NavProvider
+from .scheduler import RegularInvestmentScheduler
+from .trading_calendar import TradingCalendar
+from .nav_provider import NavProvider
 
 
 class Fund:

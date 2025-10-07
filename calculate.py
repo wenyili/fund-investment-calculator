@@ -3,7 +3,7 @@
 import json
 import argparse
 from datetime import datetime, date
-from fund import Fund
+from src.fund import Fund
 
 
 def load_config():
